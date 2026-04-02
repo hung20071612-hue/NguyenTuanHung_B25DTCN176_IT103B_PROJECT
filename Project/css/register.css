@@ -6,7 +6,7 @@
 
 body {
   font-family: Arial, sans-serif;
-  background-color: #F9FAFB;
+  background-color: white;
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -16,7 +16,6 @@ body {
 
 .card {
   background-color: #ffffff;
-  border: 1px solid #E5E7EB;
   border-radius: 18px;
   padding: 48px 52px 44px;
   width: 100%;
@@ -24,7 +23,7 @@ body {
 }
 
 .card_title {
-  font-size: 28px;
+  font-size: 36px;
   font-weight: bold;
   color: #111827;
   text-align: center;
@@ -32,8 +31,9 @@ body {
 }
 
 .card_subtitle {
-  font-size: 14px;
-  color: #6B7280;
+  font-size: 20px;
+  color: gray;
+  font-weight: 500;
   text-align: center;
   margin-bottom: 36px;
 }
