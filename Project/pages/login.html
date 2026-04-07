@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Đăng nhập</title>
   <link rel="stylesheet" href="../css/login.css"/>
+  <script>
+    if (localStorage.getItem("isLoggedIn") === "true") {
+  window.location.href = "dashboard.html";
+}
+  </script>
 </head>
 <body>
 
@@ -12,15 +17,17 @@
     <h1 class="card__title">Đăng nhập</h1>
     <p class="card__subtitle">Đăng nhập tài khoản để sử dụng hệ thống quản lý.</p>
 
-    <form>
+    <form id="login">
       <div class="field">
         <label for="email">Email</label>
         <input type="email" id="email" name="email" />
+        <span class="error-msg" id="emailErr"></span>
       </div>
 
       <div class="field">
         <label for="password">Mật khẩu</label>
         <input type="password" id="password" name="password" />
+        <span class="error-msg" id="passwordErr"></span>
       </div>
 
       <div class="row-options">
@@ -36,6 +43,6 @@
 
     <p class="card__footer">Bạn chưa có tài khoản? <a href="../pages/register.html">Đăng ký</a></p>
   </div>
-
+  <script src="../js/login.js"></script>
 </body>
 </html>

@@ -1,12 +1,32 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Quản lý danh mục</title>
-  <link rel="stylesheet" href="../css/category-manager.css"/>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script>
+    if (localStorage.getItem("isLoggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+  </script>
 </head>
+<div id="logoutModal" class="logout-modal-overlay">
+  <div class="logout-modal">
+    <div class="logout-modal__icon">
+      <i class="fa-solid fa-circle-exclamation"></i>
+    </div>
+    <p class="logout-modal__title">Xác nhận</p>
+    <p class="logout-modal__desc">
+      Bạn có chắc chắn muốn <strong>đăng xuất</strong> khỏi hệ thống không?
+    </p>
+    <div class="logout-modal__actions">
+      <button class="btn-cancel" onclick="hideLogoutModal()">Hủy</button>
+      <a href="" class="btn-confirm-logout" onclick="logout()">Đăng xuất</a>
+    </div>
+  </div>
+</div>
 <body>
 
   <div class="layout">
@@ -17,10 +37,12 @@
         <span class="logo-text">Ecommerce</span>
       </div>
       <nav class="sidebar__nav">
-        <a href="../pages/dashboard.html" class="nav-item">
+        <div class="manager">
+        <a href="..//pages/dashboard.html" class="nav-item nav-item--active">
           <span class="nav-icon"><i class="fa-solid fa-house"></i></span> Thống kê
         </a>
-        <a href="#" class="nav-item nav-item--active">
+        </div>
+        <a href="../pages/category-manager.html" class="nav-item">
           <span class="nav-icon"><i class="fa-solid fa-camera"></i></span> Danh mục
         </a>
         <a href="../pages/product-manager.html" class="nav-item">
@@ -32,18 +54,46 @@
     <div class="main">
 
       <header class="topbar">
-        <div class="topbar_right">
+        <div class="topbar_right" >
           <span class="topbar_bell"><i class="fa-solid fa-bell"></i></span>
-          <img class="topbar_avatar" src="../assets/images/10d5c319419f2137bf8772f28aaf576b74a68518.png" alt="avatar" />
+          <div class="user-dropdown">
+            <img class="topbar_avatar" src="../assets/images/10d5c319419f2137bf8772f28aaf576b74a68518.png" alt="avatar" onclick="showLogout()"/>
+            <div class="logout-menu" id="logoutMenu">
+                <a href="login.html" id="btnLogout">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Log out
+                </a>
+            </div>
+          </div>
         </div>
       </header>
 
       <div class="content">
-        <div class="page-header">
-          <h1 class="page-title">Thống Kê</h1>
-        </div>
 
+        <div class="page-header">
+          <h1 class="page-title">Thống kê</h1>
+        </div>
         </div>
     </div>
+
+    <script>
+  function showLogout() {
+    document.getElementById('logoutMenu').classList.add('show');
+  }
+  document.getElementById('btnLogout').addEventListener('click', function(e) {
+    e.preventDefault();
+    document.getElementById('logoutMenu').classList.remove('show');
+    const modal = document.getElementById('logoutModal');
+    modal.classList.add("show")
+  });
+  function hideLogoutModal() {
+    document.getElementById('logoutModal').style.display = 'none';
+  }
+  function logout() {
+  localStorage.setItem("isLoggedIn","false");
+  window.location.href = "login.html";
+  }
+</script>
+
+
 </body>
 </html>

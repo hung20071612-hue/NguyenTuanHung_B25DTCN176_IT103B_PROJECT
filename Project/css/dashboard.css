@@ -6,6 +6,7 @@
 
 body {
   font-family: Arial, sans-serif;
+  background-color: white;
 }
 
 .layout {
@@ -13,9 +14,10 @@ body {
   min-height: 100vh;
 }
 
+
 .sidebar {
   width: 180px;
-  background-color: #F6F8F9;;
+  background: rgba(246, 248, 249, 1);
   border-right: 1px solid #E5E7EB;
 }
 
@@ -30,9 +32,6 @@ body {
 
 .logo-icon {
   color: red;
-}
-.logo-text {
-  color: #252C32;
 }
 .sidebar__nav {
   padding: 12px 0;
@@ -49,9 +48,7 @@ body {
 }
 
 .nav-item:hover {
-  background-color: #D7EDFF;
-  color: #0E73F6;
-  font-weight: 600;
+  background-color: #F3F4F6;
 }
 
 .nav-item-active {
@@ -71,7 +68,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  padding: 0 24px;
+  padding: 0 30px;
 }
 
 .topbar_right {
@@ -92,6 +89,7 @@ body {
 
 .content {
   padding: 28px 32px;
+  background: white;
 }
 
 .page-header {
@@ -102,7 +100,165 @@ body {
 }
 
 .page-title {
-  font-size: 22px;
-  font-weight: bold;
+  font-size: 24px;
+  font-weight: 700;
 }
 
+.btn-add {
+  background: rgba(255, 255, 255, 1);
+  color: rgba(52, 64, 84, 1);
+  border: 1px solid rgba(242, 244, 247, 1);
+  border-radius: 8px;
+  padding: 10px 145px 10px 44px;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  width: 240px;
+  height: 44px;
+}
+
+
+.manager {
+  background: rgba(215, 237, 255, 1);
+  border-radius: 6px;
+}
+.manager .nav-item {
+  color: rgba(64, 148, 247, 1);
+}
+
+
+
+
+.user-dropdown {
+    position: relative;
+    cursor: pointer;
+    margin-left: 20px;
+}
+
+.logout-menu {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    width: 240px;
+    display: none;
+    z-index: 100;
+}
+
+.logout-menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.logout-menu a:hover {
+    background-color: var(--bg-body);
+    color: #000724;
+}
+
+.logout-menu.show {
+    display: block;
+}
+.logout-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+}
+
+.logout-modal-overlay.show {
+  display: flex;
+}
+
+.logout-modal {
+  background: #fff;
+  border-radius: 14px;
+  padding: 32px 28px 24px;
+  width: 450px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.logout-modal__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #FEE2E2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.logout-modal__icon i {
+  color: #EF4444;
+  font-size: 18px;
+}
+
+.logout-modal__title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: #111827;
+}
+
+.logout-modal__desc {
+  font-size: 14px;
+  color: #6B7280;
+  padding-bottom: 15px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #E4E4E7;
+  line-height: 1.6;
+}
+
+.logout-modal__desc strong {
+  color: #111827;
+}
+
+.logout-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-cancel {
+  padding: 8px 20px;
+  border-radius: 8px;
+  border: 1px solid #D1D5DB;
+  background: #fff;
+  color: #374151;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn-cancel:hover {
+  background: #F9FAFB;
+}
+
+.btn-confirm-logout {
+  padding: 8px 20px;
+  border-radius: 8px;
+  border: none;
+  background: #EF4444;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-confirm-logout:hover {
+  background: #DC2626;
+}

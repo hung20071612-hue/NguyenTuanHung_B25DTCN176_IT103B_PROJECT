@@ -6,6 +6,13 @@
   <title>Đăng ký tài khoản</title>
   <link rel="stylesheet" href="../css/register.css"/>
 </head>
+<div class="toast" id="toast">
+  <span class="toast-icon">✔</span>
+  <div class="toast-content">
+    <strong id="toast-title"></strong>
+    <p id="toast-message"></p>
+  </div>
+</div>
 <body>
 <div class="card">
   <h1 class="card_title">Đăng ký tài khoản</h1>
@@ -27,21 +34,24 @@
       <label for="email">Email</label>
       <input type="email" id="email" name="email"
              placeholder="you@company.com" autocomplete="email"/>
-      <span class="error-msg" id="emailErr">Vui lòng nhập email hợp lệ.</span>
+      <span class="error-msg" id="emailErr">Vui lòng nhập email.</span>
     </div>
     <div class="field">
       <label for="password">Mật khẩu</label>
       <input type="password" id="password" name="password" autocomplete="new-password"/>
-      <span class="error-msg" id="passwordErr">Mật khẩu phải có ít nhất 8 ký tự.</span>
+      <span class="error-msg" id="passwordErr">Vui lòng nhập mật khẩu.</span>
     </div>
     <div class="field">
       <label for="confirm">Xác nhận mật khẩu</label>
       <input type="password" id="confirm" name="confirm" autocomplete="new-password"/>
-      <span class="error-msg" id="confirmErr">Mật khẩu xác nhận không khớp.</span>
+      <span class="error-msg" id="confirmErr">Vui lòng nhập xác nhận mật khẩu.</span>
     </div>
     <div class="checkbox-wrap">
+      <div class="box">
       <input type="checkbox" id="terms" name="terms"/>
       <span>Bạn đồng ý với <a href="#">chính sách và điều khoản</a></span>
+      </div>
+      <span class="error-msg" id="checkBoxErr">Xác nhận đồng ý với chính sách và điều khoản</span>
     </div>
     <button type="submit" class="btn-submit" id="btn-submit">Đăng ký</button>
   </form>

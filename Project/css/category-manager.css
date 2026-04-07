@@ -54,7 +54,7 @@ body {
   font-weight: 600;
 }
 
-.nav-item-active {
+.nav-item--active {
   background-color: #EFF6FF;
   color: #2563EB;
   font-weight: bold;
@@ -127,14 +127,16 @@ body {
   margin-bottom: 20px;
 }
 
-.search-wrap input {
+.search-wrap {
   position: relative;
+  display: flex;
+  align-items: center;
 }
 .search-wrap i {
   color: #64748B;
   position: absolute;
-  right: 50px;
-  top: 155px;
+  right: 12px;
+  pointer-events: none;
 }
 .select-filter {
   height: 38px;
@@ -425,4 +427,21 @@ input[type="radio"] {
 }
 .modal-overlay-up.active {
   display: flex; 
+}
+input:focus {
+  border-color: #2563EB;
+}
+
+input.invalid {
+  border-color: #EF4444;
+}
+.error-msg {
+  font-size: 12px;
+  color: #EF4444;
+  margin-top: 5px;
+  display: none;
+}
+
+.error-msg.show {
+  display: block;
 }
