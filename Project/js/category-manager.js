@@ -12,7 +12,7 @@ let editingId = null;
 let currentPage = 1;
 let sortField = null;
 let sortOrder = "up";  
-const itemsPerPage = 3;
+const itemsPerPage = 10;
 const modalAdd = document.getElementById("modalOverlay");
 const modalUp  = document.getElementById("modalOverlay-up");
 const idIn     = document.getElementById("id-input");
@@ -103,21 +103,46 @@ function addCategories () {
   closeFormUp();
 };
 
+let deletingId = null;
+ 
 function deleteCate(id) {
-  if (!confirm(`Bạn có chắc chắn muốn xóa danh mục "${id}" không?`)) return;
-  categories = categories.filter(c => c.id !== id);
+  deletingId = id;
+  const cate = categories.find(c => c.id === id);
+  if (!cate) return;
+ 
+  const desc = document.querySelector("#modalConfirmDelete .confirm-desc");
+  if (desc) {
+    desc.innerHTML = `Bạn có chắc chắn muốn <strong>xóa danh mục</strong> "<strong>${cate.name}</strong>" không?`;
+  }
+ 
+  document.getElementById("modalConfirmDelete").classList.add("active");
+}
+ 
+function closeConfirmDelete() {
+  document.getElementById("modalConfirmDelete").classList.remove("active");
+  deletingId = null;
+}
+ 
+document.getElementById("btnConfirmDelete").addEventListener("click", function () {
+  if (!deletingId) return;
+ 
+  categories = categories.filter(c => c.id !== deletingId);
   localStorage.setItem("myCategories", JSON.stringify(categories));
+ 
   const key = inputSearch.value.trim().toLowerCase();
   const statusFilter = selectFilter.value;
   const filtered = categories.filter(v => {
-  const matchName = v.name.trim().toLowerCase().includes(key);
-  const matchStatus = statusFilter === "Tất cả" || v.status === statusFilter;
-  return matchName && matchStatus;
-});
+    const matchName = v.name.trim().toLowerCase().includes(key);
+    const matchStatus = statusFilter === "Tất cả" || v.status === statusFilter;
+    return matchName && matchStatus;
+  });
+ 
   const totalPages = Math.ceil(filtered.length / itemsPerPage) || 1;
   if (currentPage > totalPages) currentPage = totalPages;
+ 
+  closeConfirmDelete();
   renderCate(categories);
-}
+});
 
 function sortCate(field) {
   if (sortField === field) {
@@ -188,7 +213,8 @@ function renderCate(list) {
 function renderPagination(totalPages) {
   const container = document.getElementById("number-pages");
   container.innerHTML = "";
- 
+  
+
   // Các nút số trang
   for (let i = 1; i <= totalPages; i++) {
     const btn = document.createElement("button");

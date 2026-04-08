@@ -515,3 +515,16 @@ input[type="radio"] {
   border-right: 2px solid #ffffff;
   border-bottom: 2px solid #ffffff;
 }
+.modal-overlay-up {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 100;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-overlay-up.active {
+  display: flex;
+}

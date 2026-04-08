@@ -12,6 +12,22 @@
     }
   </script>
 </head>
+<div class="modal-confirm-overlay" id="modalConfirmDelete">
+  <div class="modal-confirm">
+    <div class="confirm-icon-wrap">
+      <i class="fa-solid fa-exclamation"></i>
+    </div>
+    <div class="confirm-title">Xác nhận</div>
+    <div class="confirm-desc">
+      Bạn có chắc chắn muốn <strong>xóa danh mục</strong> này không?
+    </div>
+    <div class="confirm-divider"></div>
+    <div class="confirm-footer">
+      <button class="btn-confirm-cancel" onclick="closeConfirmDelete()">Hủy</button>
+      <button class="btn-confirm-delete" id="btnConfirmDelete">Xóa</button>
+    </div>
+  </div>
+</div>
 <body>
 
   <div class="layout">
@@ -107,6 +123,77 @@
       <div class="field">
         <label class="form-label">Mã danh mục <span class="required">*</span></label>
         <input type="text" id="id-input" class="form-input" placeholder="DM001" />
+        <span class="error-msg" id="id-err">Vui lòng nhập mã.</span>
+      </div>
+      
+      <div>
+        <label class="form-label">Tên danh mục <span class="required">*</span></label>
+        <input type="text" id="name-input" class="form-input" placeholder="Điện tử" />
+        <span class="error-msg" id="name-err">Vui lòng nhập tên.</span>
+      </div>
+
+      <label class="form-label">Trạng thái</label>
+      <div class="radio-group" id="status">
+          <input type="radio" name="status-add" value="Đang hoạt động" checked /> Đang hoạt động
+          <input type="radio" name="status-add" value="Ngừng hoạt động" /> Ngừng hoạt động
+      </div>
+    </form>
+
+    <div class="modal-footer">
+      <button class="btn-cancel" id="btnCancel" onclick="closeFormAdd()">Hủy</button>
+      <button class="btn-submit" id="btnAdd">Thêm</button>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay-up" id="modalOverlay-up">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title">Cập nhật danh mục</h2>
+      <button class="modal-close" onclick="closeFormUp()">✕</button>
+    </div>
+
+    <form class="modal-body" id="form-up">
+      <div class="field">
+        <label class="form-label">Mã danh mục <span class="required">*</span></label>
+        <input type="text" id="id-update" class="form-input" />
+        <span class="error-msg" id="idUp-err">Vui lòng nhập mã.</span>
+      </div>
+
+      <div class="field">
+        <label class="form-label">Tên danh mục <span class="required">*</span></label>
+        <input type="text" id="name-update" class="form-input" />
+        <span class="error-msg" id="nameUp-err">Vui lòng nhập tên.</span>
+      </div>
+
+      <label class="form-label">Trạng thái</label>
+      <div class="radio-group">
+        <label class="radio-label">
+          <input type="radio" name="status-up" value="Đang hoạt động" checked /> Đang hoạt động
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="status-up" value="Ngừng hoạt động" /> Ngừng hoạt động
+        </label>
+      </div>
+    </form>
+
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeFormUp()">Hủy</button>
+      <button class="btn-submit" id="btnUpdate">Cập nhật</button>
+    </div>
+  </div>
+</div>
+</div>
+<div class="modal-overlay-up " id="modalOverlay-up">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title">Thêm mới danh mục</h2>
+      <button class="modal-close" id="modalClose" onclick="closeFormAdd()">✕</button>
+    </div>
+
+    <form class="modal-body" id="form">
+      <div class="field">
+        <label class="form-label">Mã danh mục <span class="required">*</span></label>
+        <input type="text" disabled id="id-input" class="form-input" placeholder="DM001" />
         <span class="error-msg" id="id-err">Vui lòng nhập mã.</span>
       </div>
       
