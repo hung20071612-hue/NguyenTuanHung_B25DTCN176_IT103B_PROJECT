@@ -214,6 +214,12 @@ function renderPagination(totalPages) {
   const container = document.getElementById("number-pages");
   container.innerHTML = "";
   
+  const btnPrev = document.createElement("button");
+btnPrev.className = "page-btn";
+btnPrev.innerHTML = '<i class="fa-solid fa-arrow-left"></i>';
+btnPrev.disabled = currentPage === 1;
+btnPrev.onclick = function () { if (currentPage > 1) { currentPage--; renderCate(categories); } };
+container.appendChild(btnPrev);
 
   // Các nút số trang
   for (let i = 1; i <= totalPages; i++) {
@@ -227,6 +233,12 @@ function renderPagination(totalPages) {
     container.appendChild(btn);
   }
 
+  const btnNext = document.createElement("button");
+btnNext.className = "page-btn";
+btnNext.innerHTML = '<i class="fa-solid fa-arrow-right"></i>';
+btnNext.disabled = currentPage === totalPages;
+btnNext.onclick = function () { if (currentPage < totalPages) { currentPage++; renderCate(categories); } };
+container.appendChild(btnNext);
 }
 function validate() {
   submit.addEventListener("input",deleErrAdd);

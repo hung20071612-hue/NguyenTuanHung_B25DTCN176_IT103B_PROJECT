@@ -154,7 +154,6 @@ function deleteProduct(id) {
     products = products.filter(p => p.id !== id);
     localStorage.setItem("myProducts", JSON.stringify(products));
 
-    // Adjust page if needed
     const filtered = getFiltered();
     const totalPages = Math.ceil(filtered.length / itemsPerPage) || 1;
     if (currentPage > totalPages) currentPage = totalPages;
@@ -256,7 +255,6 @@ function renderPagination(totalPages) {
         container.appendChild(btn);
     }
 
-    // Next button
     const nextBtn = document.createElement("button");
     nextBtn.className = "page-btn";
     nextBtn.innerHTML = '<i class="fa-solid fa-arrow-right"></i>';
@@ -406,7 +404,7 @@ function liveValidateUp() {
     if (image && !isValidImageUrl(image)) showError(imageUpEl(), "imageUp-err", "Hình ảnh phải đúng định dạng (JPG, PNG, WebP).");
 }
 
-// ===================== HELPER: IMAGE FORMAT CHECK =====================
+
 function isValidImageUrl(url) {
     return /\.(jpg|jpeg|png|webp)(\?.*)?$/i.test(url);
 }
